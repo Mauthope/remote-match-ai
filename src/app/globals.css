@@ -36,46 +36,35 @@ body {
 }
 
 /* ==========================================================================
-   ELEGANT & CLEAN 1-PAGE A4 PRINT STYLES (EXECUTIVE CV DESIGN)
+   PRINT STYLES - PRESERVES EXACT SCREEN DESIGN ON A SINGLE A4 PAGE
    ========================================================================== */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 8mm 12mm 8mm 12mm;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box !important;
-    text-shadow: none !important;
+    margin: 8mm 10mm;
   }
 
   html,
   body {
     background: #ffffff !important;
-    color: #1e293b !important;
-    font-size: 9.5pt !important;
-    line-height: 1.35 !important;
+    color: #0f172a !important;
     margin: 0 !important;
     padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Hide navigation, buttons, footers, background elements */
+  /* Hide all interactive and UI elements */
   nav,
-  header,
-  footer,
-  aside,
   button,
   .no-print,
   .print\\:hidden,
+  .fixed,
   [role="dialog"] > div > div:not(.printable-resume) {
     display: none !important;
   }
 
-  /* Printable Resume Container */
+  /* The resume container retains its exact visual styling */
   .printable-resume {
     display: block !important;
     width: 100% !important;
@@ -83,91 +72,17 @@ body {
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
-    color: #1e293b !important;
     border: none !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
     page-break-after: avoid !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
 
-  .printable-resume a {
-    color: #0f172a !important;
-    text-decoration: none !important;
-  }
-
-  .printable-resume .cv-section {
-    margin-bottom: 8px !important;
+  /* Prevent page breaks inside any section */
+  .printable-resume > * {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-  }
-
-  .printable-resume .cv-section-title {
-    font-size: 8.5pt !important;
-    font-weight: 800 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
-    color: #047857 !important;
-    border-bottom: 1px solid #cbd5e1 !important;
-    padding-bottom: 2px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .printable-resume h1 {
-    font-size: 17pt !important;
-    font-weight: 800 !important;
-    color: #0f172a !important;
-    line-height: 1.1 !important;
-    margin: 0 0 2px 0 !important;
-    letter-spacing: -0.02em !important;
-  }
-
-  .printable-resume .cv-headline {
-    font-size: 8.5pt !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
-    margin-bottom: 4px !important;
-  }
-
-  .printable-resume .cv-contact {
-    font-size: 8pt !important;
-    color: #475569 !important;
-    margin-top: 3px !important;
-  }
-
-  .printable-resume .cv-body {
-    font-size: 8.2pt !important;
-    color: #334155 !important;
-    line-height: 1.35 !important;
-  }
-
-  .printable-resume .cv-item-title {
-    font-size: 8.8pt !important;
-    font-weight: 700 !important;
-    color: #0f172a !important;
-  }
-
-  .printable-resume .cv-item-company {
-    font-size: 8.4pt !important;
-    font-weight: 600 !important;
-    color: #047857 !important;
-  }
-
-  .printable-resume .cv-item-date {
-    font-size: 7.8pt !important;
-    color: #64748b !important;
-    font-weight: 500 !important;
-  }
-
-  .printable-resume ul {
-    margin: 2px 0 0 0 !important;
-    padding-left: 14px !important;
-  }
-
-  .printable-resume li {
-    font-size: 8pt !important;
-    line-height: 1.3 !important;
-    margin-bottom: 2px !important;
-    color: #334155 !important;
   }
 }
