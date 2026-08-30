@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 11, 15, 25;
+  --background-end-rgb: 15, 23, 42;
+}
+
+body {
+  color: #f8fafc;
+  background-color: #0b0f19;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ==========================================================================
+   Print Styles for EXACT 1-PAGE A4 PDF EXPORT
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 6mm 8mm 6mm 8mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all non-resume UI components */
+  nav,
+  header,
+  footer,
+  aside,
+  button,
+  .no-print,
+  .print\\:hidden,
+  [role="dialog"] > div > div:not(.printable-resume) {
+    display: none !important;
+  }
+
+  /* Target specifically the printable 1-page container */
+  .printable-resume {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .printable-resume * {
+    color: #0f172a !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .printable-resume h1 {
+    font-size: 18px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .printable-resume h2 {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    margin-top: 6px !important;
+    margin-bottom: 2px !important;
+    padding-bottom: 1px !important;
+    border-bottom: 1px solid #94a3b8 !important;
+  }
+
+  .printable-resume h3 {
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  .printable-resume p,
+  .printable-resume li,
+  .printable-resume span {
+    font-size: 9.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  .printable-resume a {
+    text-decoration: underline !important;
+    color: #0f172a !important;
+  }
+
+  .printable-resume .section-block {
+    margin-bottom: 4px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .printable-resume ul {
+    margin-top: 1px !important;
+    margin-bottom: 1px !important;
+    padding-left: 12px !important;
+  }
+
+  .printable-resume li {
+    margin-bottom: 1px !important;
+  }
+}
