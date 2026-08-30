@@ -22,6 +22,7 @@ import {
 import { Job, UserProfile, TailoredResume, ApplicationRecord } from '@/lib/types';
 import { generateTailoredResume } from '@/lib/ai-agent';
 import { ResumeDocument } from './ResumeDocument';
+import { printResumeDocument } from '@/lib/print-resume';
 
 interface ResumeTailorModalProps {
   job: (Partial<Job> & { title: string; body: string; company?: string; url?: string; repository?: string }) | null;
@@ -88,7 +89,7 @@ export function ResumeTailorModal({
   };
 
   const handlePrint = () => {
-    window.print();
+    printResumeDocument(profile);
   };
 
   const handleApplyClick = () => {

@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { DEFAULT_USER_PROFILE } from '@/lib/default-profile';
 import { UserProfile } from '@/lib/types';
 import { ResumeDocument } from '@/components/ResumeDocument';
+import { printResumeDocument } from '@/lib/print-resume';
 
 export default function CurriculoPublicPage() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_USER_PROFILE);
@@ -32,7 +33,7 @@ export default function CurriculoPublicPage() {
   }, []);
 
   const handlePrint = () => {
-    window.print();
+    printResumeDocument(profile);
   };
 
   const handleCopyLink = () => {

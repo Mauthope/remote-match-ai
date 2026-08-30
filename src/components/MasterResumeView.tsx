@@ -12,6 +12,7 @@ import {
 import Link from 'next/link';
 import { UserProfile } from '@/lib/types';
 import { ResumeDocument } from './ResumeDocument';
+import { printResumeDocument } from '@/lib/print-resume';
 
 interface MasterResumeViewProps {
   profile: UserProfile;
@@ -22,7 +23,7 @@ export function MasterResumeView({ profile, onEditProfile }: MasterResumeViewPro
   const [copiedType, setCopiedType] = useState<string | null>(null);
 
   const handlePrint = () => {
-    window.print();
+    printResumeDocument(profile);
   };
 
   const handleCopyPublicLink = () => {
