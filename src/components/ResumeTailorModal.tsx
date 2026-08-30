@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Printer,
@@ -13,31 +13,72 @@ import {
   Mail,
   HelpCircle,
   Briefcase,
-  Layers
+  Layers,
+  MessageCircle,
+  Lightbulb,
+  CheckCircle2,
+  MessageSquare
 } from 'lucide-react';
-import { Job, UserProfile, TailoredResume } from '@/lib/types';
+import { Job, UserProfile, TailoredResume, ApplicationRecord } from '@/lib/types';
+import { generateTailoredResume } from '@/lib/ai-agent';
 
 interface ResumeTailorModalProps {
-  job: Job | null;
+  job: (Partial<Job> & { title: string; body: string; company?: string; url?: string; repository?: string }) | null;
   profile: UserProfile;
-  tailoredResume: TailoredResume | null;
-  isLoading: boolean;
+  isOpen: boolean;
   onClose: () => void;
-  onApply: (job: Job, status?: any) => void;
+  onSaveApplication?: (record: ApplicationRecord) => void;
 }
 
 export function ResumeTailorModal({
   job,
   profile,
-  tailoredResume,
-  isLoading,
+  isOpen,
   onClose,
-  onApply
+  onSaveApplication
 }: ResumeTailorModalProps) {
   const [activeTab, setActiveTab] = useState<'resume' | 'coverLetter' | 'pitch' | 'tips'>('resume');
+  const [tailoredResume, setTailoredResume] = useState<TailoredResume | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const [copiedType, setCopiedType] = useState<string | null>(null);
+  const [isSaved, setIsSaved] = useState(false);
 
-  if (!job) return null;
+  useEffect(() => {
+    if (isOpen && job) {
+      setIsLoading(true);
+      setIsSaved(false);
+      setActiveTab('resume');
+
+      // Call API or fallback to local AI agent
+      fetch('/api/ai/tailor-resume', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ job, profile })
+      })
+        .then(res => res.json())
+        .then(async data => {
+          if (data.success && data.tailoredResume) {
+            setTailoredResume(data.tailoredResume);
+          } else {
+            // Fallback to local agent
+            const fallback = await generateTailoredResume({ job, profile });
+            setTailoredResume(fallback);
+          }
+        })
+        .catch(async err => {
+          console.warn('AI API error, using local fallback:', err);
+          const fallback = await generateTailoredResume({ job, profile });
+          setTailoredResume(fallback);
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
+    } else {
+      setTailoredResume(null);
+    }
+  }, [isOpen, job, profile]);
+
+  if (!isOpen || !job) return null;
 
   const handleCopy = (text: string, type: string) => {
     navigator.clipboard.writeText(text);
@@ -50,7 +91,23 @@ export function ResumeTailorModal({
   };
 
   const handleApplyClick = () => {
-    onApply(job, 'Candidatado');
+    if (onSaveApplication && tailoredResume) {
+      const appRecord: ApplicationRecord = {
+        id: `app-${Date.now()}`,
+        jobId: job.id || `custom-${Date.now()}`,
+        jobTitle: job.title,
+        company: job.company || 'Empresa Confidencial',
+        jobUrl: job.url || job.applyUrl || 'https://calcforgetools.com',
+        source: job.repository || 'Vaga Externa',
+        appliedAt: new Date().toISOString(),
+        status: 'Candidatado',
+        notes: `Candidatura enviada com Currículo Padrão e Carta Sob Medida.`,
+        tailoredResume: tailoredResume
+      };
+      onSaveApplication(appRecord);
+      setIsSaved(true);
+    }
+
     if (job.url) {
       window.open(job.url, '_blank');
     }
@@ -75,7 +132,7 @@ export function ResumeTailorModal({
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                {job.company} • {job.location} • Match de {job.matchScore || 85}% com seu perfil
+                {job.company || 'Empresa Contratante'} • Match de {job.matchScore || 85}% com seu perfil
               </p>
             </div>
           </div>
@@ -146,7 +203,7 @@ export function ResumeTailorModal({
             <div>
               <p className="text-sm font-bold text-white">Preparando pacote de candidatura com IA...</p>
               <p className="text-xs text-slate-400 mt-1">
-                Analisando requisitos da vaga na {job.company} e gerando carta de apresentação sob medida.
+                Analisando requisitos da vaga na {job.company || 'empresa'} e gerando carta de apresentação sob medida.
               </p>
             </div>
           </div>
@@ -306,7 +363,7 @@ export function ResumeTailorModal({
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="text-sm font-bold text-white">Carta de Apresentação Sob Medida</h3>
-                      <p className="text-xs text-slate-400">Personalizada para {job.company} e {job.title}</p>
+                      <p className="text-xs text-slate-400">Personalizada para {job.company || 'a empresa'} e {job.title}</p>
                     </div>
                     <button
                       onClick={() => handleCopy(tailoredResume.coverLetter, 'coverLetter')}
@@ -355,7 +412,7 @@ export function ResumeTailorModal({
                         Pontos Fortes a Destacar
                       </h4>
                       <ul className="list-disc list-inside space-y-1 text-xs text-slate-300">
-                        {tailoredResume.interviewTips.strengthsToHighlight.map((s, i) => (
+                        {(tailoredResume.interviewTips?.keyStrengthsToEmphasize || []).map((s, i) => (
                           <li key={i}>{s}</li>
                         ))}
                       </ul>
@@ -366,7 +423,7 @@ export function ResumeTailorModal({
                         Perguntas Inteligentes para Fazer
                       </h4>
                       <ul className="list-disc list-inside space-y-1 text-xs text-slate-300">
-                        {tailoredResume.interviewTips.smartQuestionsToAsk.map((q, i) => (
+                        {(tailoredResume.interviewTips?.questionsToAskRecruiter || []).map((q, i) => (
                           <li key={i}>{q}</li>
                         ))}
                       </ul>
@@ -409,7 +466,7 @@ export function ResumeTailorModal({
                   onClick={handleApplyClick}
                   className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 >
-                  <span>Abrir Vaga &amp; Candidatar-se</span>
+                  <span>{isSaved ? 'Candidatura Registrada ✓' : 'Abrir Vaga & Candidatar-se'}</span>
                   <ExternalLink className="w-4 h-4" />
                 </button>
               </div>
