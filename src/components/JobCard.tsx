@@ -154,10 +154,10 @@ export function JobCard({ job, onViewDetails, onTailorResume }: JobCardProps) {
         {/* Main Action: Inscrever-se & Personalizar Currículo */}
         <button
           onClick={() => onTailorResume(job)}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 shadow-sm shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-extrabold shadow-md shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
         >
-          <Sparkles className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
-          <span>Inscrever-se & Gerar CV</span>
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Candidatar-se</span>
         </button>
       </div>
     </div>

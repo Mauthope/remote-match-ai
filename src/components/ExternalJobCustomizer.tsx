@@ -104,8 +104,7 @@ Principais atribuições:
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Encontrou uma vaga incrível fora da plataforma? Basta colar a descrição ou os requisitos abaixo.
-              Nosso Agente de IA analisará a vaga e criará instantaneamente um <strong>Currículo Sob Medida (ATS)</strong>, uma <strong>Carta de Apresentação</strong> e um <strong>Pitch</strong> focados nos objetivos da empresa!
+              Encontrou uma vaga fora da plataforma? Cole os requisitos abaixo para o nosso Agente de IA analisar a empresa e preparar a sua <strong>Carta de Apresentação</strong>, <strong>Pitch de Abordagem</strong> e dicas de entrevista com o seu <strong>Currículo Padrão oficial (1 Página A4)</strong>!
             </p>
           </div>
         </div>
@@ -213,7 +212,7 @@ Principais atribuições:
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none"
           >
             <Sparkles className="w-4 h-4 fill-slate-950 text-slate-950" />
-            <span>Gerar Currículo & Pitch Sob Medida para esta Vaga</span>
+            <span>Gerar Carta &amp; Pitch para esta Vaga</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
