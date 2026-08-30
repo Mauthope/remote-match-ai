@@ -1,7 +1,7 @@
 import { UserProfile } from './types';
 
 export function printResumeDocument(profile: UserProfile) {
-  const printWindow = window.open('', '_blank', 'width=900,height=1100');
+  const printWindow = window.open('', '_blank', 'width=950,height=1200');
   if (!printWindow) {
     window.print();
     return;
@@ -16,7 +16,7 @@ export function printResumeDocument(profile: UserProfile) {
   <style>
     @page {
       size: A4 portrait;
-      margin: 8mm 10mm 8mm 10mm;
+      margin: 10mm 12mm 10mm 12mm;
     }
 
     * {
@@ -27,47 +27,53 @@ export function printResumeDocument(profile: UserProfile) {
       print-color-adjust: exact !important;
     }
 
-    body {
+    html, body {
       background-color: #ffffff !important;
       color: #0f172a !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 11px;
-      line-height: 1.35;
+      font-size: 12px;
+      line-height: 1.45;
       padding: 0;
       margin: 0;
+      height: 100%;
     }
 
-    .cv-container {
+    .cv-page {
       width: 100%;
-      max-width: 100%;
+      min-height: 275mm;
+      max-height: 277mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       background: #ffffff;
     }
 
     /* HEADER */
     .cv-header {
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      border-bottom: 2.5px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .cv-header-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 10px;
     }
 
     .cv-name {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 900;
       color: #0f172a;
       text-transform: uppercase;
       letter-spacing: -0.5px;
+      line-height: 1.1;
     }
 
     .cv-headline {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       color: #047857;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -76,10 +82,10 @@ export function printResumeDocument(profile: UserProfile) {
     .cv-contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 8px;
-      font-size: 10.5px;
+      gap: 5px 10px;
+      font-size: 11.5px;
       color: #334155;
-      margin-top: 4px;
+      margin-top: 6px;
       font-weight: 500;
     }
 
@@ -95,26 +101,26 @@ export function printResumeDocument(profile: UserProfile) {
 
     /* SECTIONS */
     .cv-section {
-      margin-bottom: 9px;
+      margin-bottom: 12px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
     .cv-section-title {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: #0f172a;
-      border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 2px;
-      margin-bottom: 4px;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
     }
 
     .cv-text {
-      font-size: 10.5px;
+      font-size: 12px;
       color: #1e293b;
-      line-height: 1.35;
+      line-height: 1.5;
       text-align: justify;
     }
 
@@ -122,20 +128,20 @@ export function printResumeDocument(profile: UserProfile) {
     .cv-skills-grid {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      font-size: 10px;
+      gap: 5px;
+      font-size: 11.5px;
       color: #1e293b;
-      line-height: 1.3;
+      line-height: 1.45;
     }
 
     .cv-skills-grid strong {
       color: #0f172a;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     /* EXPERIENCES */
     .cv-exp-item {
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -147,7 +153,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-exp-role {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #0f172a;
     }
@@ -158,119 +164,122 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-exp-date {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       color: #475569;
     }
 
     .cv-exp-desc {
-      font-size: 10px;
+      font-size: 11.5px;
       color: #334155;
-      margin-top: 1px;
-      margin-bottom: 2px;
+      margin-top: 2px;
+      margin-bottom: 3px;
+      line-height: 1.4;
     }
 
     .cv-bullets {
-      padding-left: 14px;
+      padding-left: 16px;
       margin: 0;
     }
 
     .cv-bullets li {
-      font-size: 10px;
+      font-size: 11.5px;
       color: #1e293b;
-      line-height: 1.3;
-      margin-bottom: 1px;
+      line-height: 1.4;
+      margin-bottom: 2px;
     }
 
     /* TWO COLUMNS BOTTOM */
     .cv-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding-top: 4px;
-      border-top: 1px solid #cbd5e1;
+      gap: 16px;
+      padding-top: 6px;
+      border-top: 1.5px solid #cbd5e1;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
     .cv-edu-item {
-      margin-bottom: 3px;
+      margin-bottom: 5px;
     }
 
     .cv-edu-title {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #0f172a;
     }
 
     .cv-edu-sub {
-      font-size: 9.5px;
+      font-size: 10.5px;
       color: #475569;
     }
 
     .cv-info-row {
-      font-size: 10px;
+      font-size: 11.5px;
       color: #1e293b;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
   </style>
 </head>
 <body>
-  <div class="cv-container">
-    <!-- Header -->
-    <div class="cv-header">
-      <div class="cv-header-top">
-        <h1 class="cv-name">${profile.fullName}</h1>
-        <span class="cv-headline">${profile.headline.split('|')[0].trim()}</span>
-      </div>
-      <div class="cv-contacts">
-        <span>${profile.email}</span>
-        <span class="cv-dot">•</span>
-        <span>${profile.phone}</span>
-        <span class="cv-dot">•</span>
-        <span>${profile.location}</span>
-        <span class="cv-dot">•</span>
-        <a href="https://calcforgetools.com" target="_blank">Akiom.ai</a>
-        <span class="cv-dot">•</span>
-        <a href="${profile.website || 'https://calcforgetools.com'}" target="_blank">calcforgetools.com</a>
-        ${profile.github ? `<span class="cv-dot">•</span><a href="${profile.github}" target="_blank">GitHub: Mauthope</a>` : ''}
-      </div>
-    </div>
-
-    <!-- 1. Resumo Profissional -->
-    <div class="cv-section">
-      <div class="cv-section-title">Resumo Profissional</div>
-      <p class="cv-text">${profile.summary}</p>
-    </div>
-
-    <!-- 2. Competências Técnicas -->
-    <div class="cv-section">
-      <div class="cv-section-title">Competências Técnicas &amp; Tecnologias</div>
-      <div class="cv-skills-grid">
-        <p><strong>Inteligência Artificial &amp; Automação:</strong> Akiom.ai (Agentes Autônomos), Engenharia de Prompts (Gemini / Whisper / OpenAI), Transcrição de Voz, Webhooks da Meta WhatsApp Cloud API (HMAC SHA-256), Asaas Payment Gateway.</p>
-        <p><strong>Desenvolvimento Full-Stack:</strong> Next.js (App Router, Server Actions), React, TypeScript, Tailwind CSS, Node.js, Python, Supabase (PostgreSQL, RLS, Realtime), REST APIs, Docker, Git &amp; GitHub Actions, Vercel.</p>
-        <p><strong>Engenharia &amp; Metodologias Lean:</strong> LeanFlow (Custo Evitado), Lean Manufacturing, Kaizen, 5S, Mapeamento de Fluxo de Valor (VSM), OEE e Cronoanálise de Processos.</p>
-      </div>
-    </div>
-
-    <!-- 3. Experiência Profissional -->
-    <div class="cv-section">
-      <div class="cv-section-title">Experiência Profissional &amp; Principais Projetos</div>
-      ${profile.experiences.slice(0, 3).map(exp => `
-        <div class="cv-exp-item">
-          <div class="cv-exp-header">
-            <span class="cv-exp-role">${exp.position} <span class="cv-exp-company">— ${exp.company}</span></span>
-            <span class="cv-exp-date">${exp.startDate} – ${exp.endDate}</span>
-          </div>
-          <p class="cv-exp-desc">${exp.description}</p>
-          <ul class="cv-bullets">
-            ${exp.highlights.slice(0, 2).map(h => `<li>${h}</li>`).join('')}
-          </ul>
+  <div class="cv-page">
+    <div>
+      <!-- Header -->
+      <div class="cv-header">
+        <div class="cv-header-top">
+          <h1 class="cv-name">${profile.fullName}</h1>
+          <span class="cv-headline">${profile.headline.split('|')[0].trim()}</span>
         </div>
-      `).join('')}
+        <div class="cv-contacts">
+          <span>${profile.email}</span>
+          <span class="cv-dot">•</span>
+          <span>${profile.phone}</span>
+          <span class="cv-dot">•</span>
+          <span>${profile.location}</span>
+          <span class="cv-dot">•</span>
+          <a href="https://calcforgetools.com" target="_blank">Akiom.ai</a>
+          <span class="cv-dot">•</span>
+          <a href="${profile.website || 'https://calcforgetools.com'}" target="_blank">calcforgetools.com</a>
+          ${profile.github ? `<span class="cv-dot">•</span><a href="${profile.github}" target="_blank">GitHub: Mauthope</a>` : ''}
+        </div>
+      </div>
+
+      <!-- 1. Resumo Profissional -->
+      <div class="cv-section">
+        <div class="cv-section-title">Resumo Profissional</div>
+        <p class="cv-text">${profile.summary}</p>
+      </div>
+
+      <!-- 2. Competências Técnicas -->
+      <div class="cv-section">
+        <div class="cv-section-title">Competências Técnicas &amp; Tecnologias</div>
+        <div class="cv-skills-grid">
+          <p><strong>Inteligência Artificial &amp; Automação:</strong> Akiom.ai (Agentes Autônomos), Engenharia de Prompts (Gemini / Whisper / OpenAI), Transcrição de Voz, Webhooks da Meta WhatsApp Cloud API (HMAC SHA-256), Asaas Payment Gateway.</p>
+          <p><strong>Desenvolvimento Full-Stack:</strong> Next.js (App Router, Server Actions), React, TypeScript, Tailwind CSS, Node.js, Python, Supabase (PostgreSQL, RLS, Realtime), REST APIs, Docker, Git &amp; GitHub Actions, Vercel.</p>
+          <p><strong>Engenharia &amp; Metodologias Lean:</strong> LeanFlow (Custo Evitado), Lean Manufacturing, Kaizen, 5S, Mapeamento de Fluxo de Valor (VSM), OEE e Cronoanálise de Processos.</p>
+        </div>
+      </div>
+
+      <!-- 3. Experiência Profissional -->
+      <div class="cv-section">
+        <div class="cv-section-title">Experiência Profissional &amp; Principais Projetos</div>
+        ${profile.experiences.slice(0, 3).map(exp => `
+          <div class="cv-exp-item">
+            <div class="cv-exp-header">
+              <span class="cv-exp-role">${exp.position} <span class="cv-exp-company">— ${exp.company}</span></span>
+              <span class="cv-exp-date">${exp.startDate} – ${exp.endDate}</span>
+            </div>
+            <p class="cv-exp-desc">${exp.description}</p>
+            <ul class="cv-bullets">
+              ${exp.highlights.slice(0, 2).map(h => `<li>${h}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
     </div>
 
-    <!-- 4. Formação Acadêmica & Idiomas -->
+    <!-- 4. Formação Acadêmica & Idiomas (Bottom Aligned) -->
     <div class="cv-grid-2">
       <div>
         <div class="cv-section-title">Formação Acadêmica</div>
