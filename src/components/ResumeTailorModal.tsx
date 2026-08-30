@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Job, UserProfile, TailoredResume, ApplicationRecord } from '@/lib/types';
 import { generateTailoredResume } from '@/lib/ai-agent';
+import { ResumeDocument } from './ResumeDocument';
 
 interface ResumeTailorModalProps {
   job: (Partial<Job> & { title: string; body: string; company?: string; url?: string; repository?: string }) | null;
