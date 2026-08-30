@@ -10,22 +10,22 @@ interface ResumeDocumentProps {
 export function ResumeDocument({ profile }: ResumeDocumentProps) {
   return (
     <div
-      className="printable-resume bg-white text-slate-900 rounded-2xl p-8 sm:p-10 shadow-2xl border border-slate-200 select-text font-sans leading-snug flex flex-col justify-between"
-      style={{ minHeight: '275mm' }}
+      className="printable-resume bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200 select-text font-sans leading-snug flex flex-col justify-between"
+      style={{ height: '268mm', maxHeight: '268mm' }}
     >
       <div>
         {/* 1. Header Block */}
-        <div className="border-b-2 border-slate-900 pb-3 mb-3.5">
+        <div className="border-b-2 border-slate-900 pb-2 mb-2">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight uppercase">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight uppercase">
               {profile.fullName}
             </h1>
-            <span className="text-xs sm:text-sm font-bold text-emerald-800 tracking-wide">
+            <span className="text-xs font-bold text-emerald-800 tracking-wide">
               {profile.headline.split('|')[0]}
             </span>
           </div>
 
-          <div className="flex items-center flex-wrap gap-y-1 gap-x-2.5 text-xs text-slate-700 mt-2 font-medium">
+          <div className="flex items-center flex-wrap gap-y-0.5 gap-x-2 text-[11px] text-slate-700 mt-1 font-medium">
             <span>{profile.email}</span>
             <span className="text-slate-400">•</span>
             <span>{profile.phone}</span>
@@ -66,21 +66,21 @@ export function ResumeDocument({ profile }: ResumeDocumentProps) {
         </div>
 
         {/* 2. Resumo Profissional */}
-        <div className="mb-3.5">
-          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1.5 flex items-center justify-between">
+        <div className="mb-2.5">
+          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1 flex items-center justify-between">
             <span>Resumo Profissional</span>
           </h2>
-          <p className="text-xs text-slate-800 leading-relaxed text-justify">
+          <p className="text-[11px] text-slate-800 leading-relaxed text-justify">
             {profile.summary}
           </p>
         </div>
 
         {/* 3. Competências Técnicas & Tecnologias */}
-        <div className="mb-3.5">
-          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1.5">
+        <div className="mb-2.5">
+          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Competências Técnicas &amp; Tecnologias
           </h2>
-          <div className="text-[11.5px] text-slate-800 space-y-1 leading-snug">
+          <div className="text-[10.5px] text-slate-800 space-y-0.5 leading-snug">
             <p>
               <strong className="text-slate-950 font-bold">Inteligência Artificial &amp; Automação:</strong> Akiom.ai (Agentes Autônomos), Engenharia de Prompts (Gemini / Whisper / OpenAI), Transcrição de Voz, Webhooks da Meta WhatsApp Cloud API (HMAC SHA-256), Asaas Payment Gateway.
             </p>
@@ -94,21 +94,21 @@ export function ResumeDocument({ profile }: ResumeDocumentProps) {
         </div>
 
         {/* 4. Experiências Profissionais & Principais Projetos */}
-        <div className="mb-3.5">
-          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-2">
+        <div className="mb-2.5">
+          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1.5">
             Experiência Profissional &amp; Principais Projetos
           </h2>
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {profile.experiences.slice(0, 3).map((exp) => (
               <div key={exp.id} className="space-y-0.5">
                 <div className="flex items-baseline justify-between gap-1 flex-wrap">
-                  <h3 className="text-xs sm:text-[12.5px] font-bold text-slate-950">
+                  <h3 className="text-xs font-bold text-slate-950">
                     {exp.position} <span className="text-emerald-800 font-semibold">— {exp.company}</span>
                   </h3>
-                  <span className="text-[11px] text-slate-600 font-semibold shrink-0">{exp.startDate} – {exp.endDate}</span>
+                  <span className="text-[10px] text-slate-600 font-semibold shrink-0">{exp.startDate} – {exp.endDate}</span>
                 </div>
-                <p className="text-[11px] text-slate-700 leading-snug">{exp.description}</p>
-                <ul className="list-disc list-outside pl-4 space-y-0.5 text-[11px] text-slate-800">
+                <p className="text-[10.5px] text-slate-700 leading-snug">{exp.description}</p>
+                <ul className="list-disc list-outside pl-3.5 space-y-0.5 text-[10px] text-slate-800">
                   {exp.highlights.slice(0, 2).map((bullet, bIdx) => (
                     <li key={bIdx} className="leading-snug">{bullet}</li>
                   ))}
@@ -120,32 +120,32 @@ export function ResumeDocument({ profile }: ResumeDocumentProps) {
       </div>
 
       {/* 5. Formação Acadêmica & Idiomas (2 Columns - Bottom Aligned) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-300">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1.5 border-t border-slate-300">
         <div>
-          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1.5">
+          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Formação Acadêmica
           </h2>
-          <div className="space-y-1.5 text-[11px] text-slate-800">
+          <div className="space-y-1 text-[10.5px] text-slate-800">
             <div>
               <p className="font-bold text-slate-950">Pós-Graduação em Engenharia de Segurança do Trabalho</p>
-              <p className="text-slate-600 text-[10.5px]">Especialização Concluída</p>
+              <p className="text-slate-600 text-[9.5px]">Especialização Concluída</p>
             </div>
             <div>
               <p className="font-bold text-slate-950">Bacharelado em Engenharia Bioenergética</p>
-              <p className="text-slate-600 text-[10.5px]">Graduação Concluída</p>
+              <p className="text-slate-600 text-[9.5px]">Graduação Concluída</p>
             </div>
             <div>
               <p className="font-bold text-slate-950">Desenvolvimento Full-Stack &amp; IA Aplicada</p>
-              <p className="text-slate-600 text-[10.5px]">Competência prática e autodidata com produtos em produção</p>
+              <p className="text-slate-600 text-[9.5px]">Competência prática e autodidata com produtos em produção</p>
             </div>
           </div>
         </div>
 
         <div>
-          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1.5">
+          <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Idiomas &amp; Informações
           </h2>
-          <div className="space-y-1 text-[11px] text-slate-800">
+          <div className="space-y-0.5 text-[10.5px] text-slate-800">
             <p>
               <strong className="font-bold text-slate-950">Português:</strong> Nativo
             </p>

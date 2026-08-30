@@ -16,7 +16,7 @@ export function printResumeDocument(profile: UserProfile) {
   <style>
     @page {
       size: A4 portrait;
-      margin: 10mm 12mm 10mm 12mm;
+      margin: 6mm 10mm 6mm 10mm;
     }
 
     * {
@@ -31,39 +31,43 @@ export function printResumeDocument(profile: UserProfile) {
       background-color: #ffffff !important;
       color: #0f172a !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11px;
+      line-height: 1.35;
       padding: 0;
       margin: 0;
       height: 100%;
+      overflow: hidden;
     }
 
     .cv-page {
       width: 100%;
-      min-height: 275mm;
-      max-height: 277mm;
+      height: 268mm;
+      max-height: 268mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #ffffff;
+      page-break-inside: avoid;
+      page-break-after: avoid;
+      break-inside: avoid;
     }
 
     /* HEADER */
     .cv-header {
-      border-bottom: 2.5px solid #0f172a;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .cv-header-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
+      gap: 8px;
     }
 
     .cv-name {
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 900;
       color: #0f172a;
       text-transform: uppercase;
@@ -72,7 +76,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-headline {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #047857;
       text-transform: uppercase;
@@ -82,10 +86,10 @@ export function printResumeDocument(profile: UserProfile) {
     .cv-contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px 10px;
-      font-size: 11.5px;
+      gap: 3px 8px;
+      font-size: 10.5px;
       color: #334155;
-      margin-top: 6px;
+      margin-top: 4px;
       font-weight: 500;
     }
 
@@ -101,26 +105,26 @@ export function printResumeDocument(profile: UserProfile) {
 
     /* SECTIONS */
     .cv-section {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
     .cv-section-title {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       color: #0f172a;
       border-bottom: 1.5px solid #cbd5e1;
-      padding-bottom: 3px;
-      margin-bottom: 6px;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .cv-text {
-      font-size: 12px;
+      font-size: 11px;
       color: #1e293b;
-      line-height: 1.5;
+      line-height: 1.4;
       text-align: justify;
     }
 
@@ -128,10 +132,10 @@ export function printResumeDocument(profile: UserProfile) {
     .cv-skills-grid {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 11.5px;
+      gap: 3px;
+      font-size: 10.5px;
       color: #1e293b;
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     .cv-skills-grid strong {
@@ -141,7 +145,7 @@ export function printResumeDocument(profile: UserProfile) {
 
     /* EXPERIENCES */
     .cv-exp-item {
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -153,7 +157,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-exp-role {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #0f172a;
     }
@@ -164,61 +168,61 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-exp-date {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: #475569;
     }
 
     .cv-exp-desc {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: #334155;
-      margin-top: 2px;
-      margin-bottom: 3px;
-      line-height: 1.4;
+      margin-top: 1px;
+      margin-bottom: 2px;
+      line-height: 1.3;
     }
 
     .cv-bullets {
-      padding-left: 16px;
+      padding-left: 15px;
       margin: 0;
     }
 
     .cv-bullets li {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: #1e293b;
-      line-height: 1.4;
-      margin-bottom: 2px;
+      line-height: 1.35;
+      margin-bottom: 1px;
     }
 
     /* TWO COLUMNS BOTTOM */
     .cv-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding-top: 6px;
+      gap: 14px;
+      padding-top: 5px;
       border-top: 1.5px solid #cbd5e1;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
     .cv-edu-item {
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .cv-edu-title {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #0f172a;
     }
 
     .cv-edu-sub {
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: #475569;
     }
 
     .cv-info-row {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: #1e293b;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
   </style>
 </head>
