@@ -5,12 +5,13 @@ import {
   Printer,
   Copy,
   Check,
-  Share2,
-  ExternalLink,
   MessageCircle,
+  ArrowLeft,
+  Globe,
   Mail,
-  Sparkles,
-  ArrowLeft
+  Phone,
+  MapPin,
+  Github
 } from 'lucide-react';
 import Link from 'next/link';
 import { DEFAULT_USER_PROFILE } from '@/lib/default-profile';
@@ -46,25 +47,25 @@ export default function CurriculoPublicPage() {
 
   return (
     <div className="min-h-screen bg-[#0B0F19] text-slate-100 py-6 sm:py-10 px-3 sm:px-6">
-      {/* Floating Action Bar (Hidden on Print) */}
-      <div className="max-w-3xl mx-auto mb-6 bg-slate-900/90 border border-slate-800 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+      {/* Top Floating Control Bar (Hidden on Print) */}
+      <div className="max-w-4xl mx-auto mb-6 bg-slate-900/90 border border-slate-800 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <Link
             href="/"
             className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
-            title="Voltar ao Painel de Vagas"
+            title="Voltar ao Painel"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-sm font-bold text-white leading-tight">Currículo Oficial • Mauricio Prestes Grigol</h1>
-            <p className="text-[11px] text-emerald-400 font-medium">Formato 1 Página A4 Otimizado</p>
+            <h1 className="text-sm font-bold text-white leading-tight">Currículo Profissional • {profile.fullName}</h1>
+            <p className="text-[11px] text-emerald-400 font-medium">Otimizado para Impressão em 1 Página A4</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
           <a
-            href="https://wa.me/5549988971962?text=Olá%20Mauricio,%20vi%20seu%20currículo%20e%20gostaria%20de%20conversar."
+            href={`https://wa.me/${profile.phone.replace(/\D/g, '')}?text=Olá%20Mauricio,%20vi%20seu%20currículo%20e%20gostaria%20de%20conversar.`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold hover:bg-emerald-600/30 transition-all"
@@ -91,26 +92,27 @@ export default function CurriculoPublicPage() {
         </div>
       </div>
 
-      {/* The Printable Master Resume Canvas (Formatted precisely for 1-Page A4) */}
-      <div className="max-w-3xl mx-auto bg-white text-slate-900 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl printable-resume border border-slate-200 select-text leading-snug">
+      {/* Executive Clean Resume Sheet (A4 Proportion) */}
+      <div className="max-w-4xl mx-auto bg-white text-slate-900 rounded-2xl p-6 sm:p-10 md:p-12 shadow-2xl printable-resume border border-slate-200 select-text font-sans">
+        
         {/* Header Block */}
-        <div className="border-b border-slate-900 pb-2.5 mb-2.5">
+        <header className="border-b border-slate-300 pb-3 mb-3.5">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
               {profile.fullName}
             </h1>
-            <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">
-              {profile.headline}
+            <span className="text-xs sm:text-sm font-bold text-emerald-800 tracking-wide">
+              {profile.headline.split('|')[0]}
             </span>
           </div>
 
-          <div className="flex items-center flex-wrap gap-y-1 gap-x-2.5 text-[11px] text-slate-700 mt-1.5 font-medium">
+          <div className="cv-contact flex items-center flex-wrap gap-y-1.5 gap-x-3 text-xs text-slate-600 mt-2 font-medium">
             <span>{profile.email}</span>
-            <span>•</span>
+            <span className="text-slate-300">•</span>
             <span>{profile.phone}</span>
-            <span>•</span>
+            <span className="text-slate-300">•</span>
             <span>{profile.location}</span>
-            <span>•</span>
+            <span className="text-slate-300">•</span>
             <a
               href="https://calcforgetools.com"
               target="_blank"
@@ -119,7 +121,7 @@ export default function CurriculoPublicPage() {
             >
               Akiom.ai
             </a>
-            <span>•</span>
+            <span className="text-slate-300">•</span>
             <a
               href={profile.website || 'https://calcforgetools.com'}
               target="_blank"
@@ -130,115 +132,119 @@ export default function CurriculoPublicPage() {
             </a>
             {profile.github && (
               <>
-                <span>•</span>
+                <span className="text-slate-300">•</span>
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-700 font-semibold hover:underline"
                 >
-                  GitHub
+                  GitHub: Mauthope
                 </a>
               </>
             )}
           </div>
-        </div>
+        </header>
 
-        {/* Resumo Profissional */}
-        <div className="section-block mb-2.5">
-          <h2 className="text-[11px] font-black uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5 mb-1">
+        {/* 1. Resumo Profissional */}
+        <section className="cv-section mb-3.5">
+          <h2 className="cv-section-title text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-b border-slate-200 pb-1 mb-1.5">
             Resumo Profissional
           </h2>
-          <p className="text-[10px] sm:text-[10.5px] text-slate-800 leading-relaxed text-justify">
+          <p className="cv-body text-xs sm:text-[13px] text-slate-700 leading-relaxed text-justify">
             {profile.summary}
           </p>
-        </div>
+        </section>
 
-        {/* Habilidades & Competências */}
-        <div className="section-block mb-2.5">
-          <h2 className="text-[11px] font-black uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5 mb-1">
-            Competências Técnicas & Tecnologias
+        {/* 2. Competências Técnicas & Tecnologias */}
+        <section className="cv-section mb-3.5">
+          <h2 className="cv-section-title text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-b border-slate-200 pb-1 mb-1.5">
+            Competências Técnicas &amp; Tecnologias
           </h2>
-          <div className="text-[10px] sm:text-[10.5px] text-slate-800 space-y-0.5 leading-tight">
+          <div className="cv-body text-xs sm:text-[12.5px] text-slate-700 space-y-1 leading-snug">
             <p>
-              <strong className="text-slate-950 font-bold">IA & Automação:</strong> Akiom.ai (Agentes Autônomos), Engenharia de Prompts (Gemini/Whisper/OpenAI), Transcrição de Voz, Webhooks Meta WhatsApp API, Asaas API.
+              <strong className="text-slate-900 font-bold">Inteligência Artificial &amp; Automação:</strong> Akiom.ai (Agentes Autônomos), Engenharia de Prompts (Gemini / Whisper / OpenAI), Transcrição de Áudio e Voz, Webhooks da Meta WhatsApp Cloud API (HMAC SHA-256), Asaas Payment Gateway.
             </p>
             <p>
-              <strong className="text-slate-950 font-bold">Desenvolvimento Full-Stack:</strong> Next.js (App Router, Server Actions), React, TypeScript, Tailwind CSS, Node.js, Python, Supabase (PostgreSQL, RLS, Realtime), REST APIs, Docker, Git.
+              <strong className="text-slate-900 font-bold">Desenvolvimento Full-Stack:</strong> Next.js (App Router, Server Actions), React, TypeScript, Tailwind CSS, Node.js, Python, Supabase (PostgreSQL, RLS, Realtime), REST APIs, Docker, Git &amp; GitHub Actions, Vercel.
             </p>
             <p>
-              <strong className="text-slate-950 font-bold">Engenharia & Melhoria Contínua:</strong> LeanFlow (Custo Evitado), Lean Manufacturing, Kaizen, 5S, Mapeamento de Fluxo de Valor (VSM), OEE e Cronoanálise.
+              <strong className="text-slate-900 font-bold">Engenharia &amp; Melhoria Contínua:</strong> LeanFlow (Custo Evitado), Lean Manufacturing, Kaizen, 5S, Mapeamento de Fluxo de Valor (VSM), OEE e Cronoanálise de Processos.
             </p>
           </div>
-        </div>
+        </section>
 
-        {/* Experiências Profissionais & Projetos */}
-        <div className="section-block mb-2.5">
-          <h2 className="text-[11px] font-black uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5 mb-1.5">
-            Experiência Profissional & Principais Projetos
+        {/* 3. Experiências & Projetos em Produção */}
+        <section className="cv-section mb-3.5">
+          <h2 className="cv-section-title text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-b border-slate-200 pb-1 mb-2">
+            Experiência Profissional &amp; Principais Projetos
           </h2>
-          <div className="space-y-2">
-            {profile.experiences.slice(0, 3).map(exp => (
+          <div className="space-y-3">
+            {profile.experiences.slice(0, 3).map((exp) => (
               <div key={exp.id} className="space-y-0.5">
-                <div className="flex items-baseline justify-between gap-1">
-                  <h3 className="text-[10.5px] sm:text-[11px] font-bold text-slate-950">
-                    {exp.position} <span className="font-semibold text-emerald-800">| {exp.company}</span>
+                <div className="flex items-baseline justify-between gap-1 flex-wrap">
+                  <h3 className="cv-item-title text-xs sm:text-[13px] font-bold text-slate-900">
+                    {exp.position} <span className="cv-item-company text-emerald-800 font-semibold">— {exp.company}</span>
                   </h3>
-                  <span className="text-[9.5px] text-slate-600 font-semibold shrink-0">{exp.startDate} – {exp.endDate}</span>
+                  <span className="cv-item-date text-[11px] text-slate-500 font-medium shrink-0">{exp.startDate} – {exp.endDate}</span>
                 </div>
-                <p className="text-[9.5px] sm:text-[10px] text-slate-700 leading-tight">{exp.description}</p>
-                <ul className="list-disc list-outside pl-3.5 space-y-0.5 text-[9.5px] sm:text-[10px] text-slate-800">
-                  {exp.highlights.slice(0, 2).map((h, i) => (
-                    <li key={i} className="leading-tight">{h}</li>
+                <p className="cv-body text-xs text-slate-600 leading-snug">{exp.description}</p>
+                <ul className="list-disc list-outside pl-4 space-y-0.5 text-xs text-slate-700">
+                  {exp.highlights.slice(0, 2).map((bullet, bIdx) => (
+                    <li key={bIdx} className="leading-snug">{bullet}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Formação Acadêmica & Idiomas (2 Columns) */}
-        <div className="section-block grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-200">
+        {/* 4. Formação Acadêmica & Idiomas (2 Columns) */}
+        <footer className="cv-section grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
           <div>
-            <h2 className="text-[11px] font-black uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5 mb-1">
-              Formação Acadêmica & Competências
+            <h2 className="cv-section-title text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-b border-slate-200 pb-1 mb-1.5">
+              Formação Acadêmica
             </h2>
-            <div className="space-y-1 text-[9.5px] sm:text-[10px] text-slate-800">
+            <div className="cv-body space-y-1.5 text-xs text-slate-700">
               <div>
-                <p className="font-bold text-slate-950">Pós-Graduação em Engenharia de Segurança do Trabalho</p>
-                <p className="text-slate-600">Especialização Concluída</p>
+                <p className="font-bold text-slate-900">Pós-Graduação em Engenharia de Segurança do Trabalho</p>
+                <p className="text-slate-500 text-[11px]">Especialização Concluída</p>
               </div>
               <div>
-                <p className="font-bold text-slate-950">Bacharelado em Engenharia Bioenergética</p>
-                <p className="text-slate-600">Graduação Concluída</p>
+                <p className="font-bold text-slate-900">Bacharelado em Engenharia Bioenergética</p>
+                <p className="text-slate-500 text-[11px]">Graduação Concluída</p>
               </div>
               <div>
-                <p className="font-bold text-slate-950">Desenvolvimento Full-Stack & Arquitetura SaaS</p>
-                <p className="text-slate-600">Habilidade prática autodidata com projetos em produção</p>
+                <p className="font-bold text-slate-900">Desenvolvimento Full-Stack &amp; IA Aplicada</p>
+                <p className="text-slate-500 text-[11px]">Competência prática e autodidata com produtos em produção</p>
               </div>
             </div>
           </div>
 
           <div>
-            <h2 className="text-[11px] font-black uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5 mb-1">
-              Idiomas & Links do Ecossistema
+            <h2 className="cv-section-title text-xs font-extrabold uppercase tracking-wider text-emerald-800 border-b border-slate-200 pb-1 mb-1.5">
+              Idiomas &amp; Informações
             </h2>
-            <div className="space-y-1 text-[9.5px] sm:text-[10px] text-slate-800">
+            <div className="cv-body space-y-1 text-xs text-slate-700">
               <p>
-                <strong className="font-bold text-slate-950">Português:</strong> Nativo • <strong className="font-bold text-slate-950">Inglês:</strong> Básico (Leitura técnica)
+                <strong className="font-bold text-slate-900">Português:</strong> Nativo
               </p>
               <p>
-                <strong className="font-bold text-slate-950">Akiom.ai:</strong> Plataforma universal autônoma de IA via WhatsApp
+                <strong className="font-bold text-slate-900">Inglês:</strong> Básico (Leitura técnica)
               </p>
               <p>
-                <strong className="font-bold text-slate-950">LeanFlow:</strong> Sistema Lean & Custo Evitado (Em Desenvolvimento)
+                <strong className="font-bold text-slate-900">Akiom.ai:</strong> Plataforma autônoma de IA via WhatsApp
               </p>
               <p>
-                <strong className="font-bold text-slate-950">CalcForgeTools:</strong> calcforgetools.com
+                <strong className="font-bold text-slate-900">LeanFlow:</strong> Sistema Lean &amp; Custo Evitado (Em Dev)
+              </p>
+              <p>
+                <strong className="font-bold text-slate-900">CalcForgeTools:</strong> calcforgetools.com
               </p>
             </div>
           </div>
-        </div>
+        </footer>
+
       </div>
     </div>
   );
