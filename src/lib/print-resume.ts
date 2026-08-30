@@ -31,8 +31,8 @@ export function printResumeDocument(profile: UserProfile) {
       background-color: #ffffff !important;
       color: #0f172a !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 11px;
-      line-height: 1.35;
+      font-size: 11.5px;
+      line-height: 1.4;
       padding: 0;
       margin: 0;
       height: 100%;
@@ -56,7 +56,7 @@ export function printResumeDocument(profile: UserProfile) {
     .cv-header {
       border-bottom: 2px solid #0f172a;
       padding-bottom: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .cv-header-top {
@@ -67,7 +67,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-name {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       color: #0f172a;
       text-transform: uppercase;
@@ -76,7 +76,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-headline {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #047857;
       text-transform: uppercase;
@@ -87,7 +87,7 @@ export function printResumeDocument(profile: UserProfile) {
       display: flex;
       flex-wrap: wrap;
       gap: 3px 8px;
-      font-size: 10.5px;
+      font-size: 11px;
       color: #334155;
       margin-top: 4px;
       font-weight: 500;
@@ -105,26 +105,26 @@ export function printResumeDocument(profile: UserProfile) {
 
     /* SECTIONS */
     .cv-section {
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
     .cv-section-title {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: #0f172a;
       border-bottom: 1.5px solid #cbd5e1;
       padding-bottom: 2px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .cv-text {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #1e293b;
-      line-height: 1.4;
+      line-height: 1.45;
       text-align: justify;
     }
 
@@ -133,9 +133,9 @@ export function printResumeDocument(profile: UserProfile) {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      font-size: 10.5px;
+      font-size: 11px;
       color: #1e293b;
-      line-height: 1.35;
+      line-height: 1.38;
     }
 
     .cv-skills-grid strong {
@@ -145,7 +145,7 @@ export function printResumeDocument(profile: UserProfile) {
 
     /* EXPERIENCES */
     .cv-exp-item {
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -157,7 +157,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-exp-role {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #0f172a;
     }
@@ -168,17 +168,17 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-exp-date {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #475569;
     }
 
     .cv-exp-desc {
-      font-size: 10.5px;
+      font-size: 11px;
       color: #334155;
       margin-top: 1px;
       margin-bottom: 2px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .cv-bullets {
@@ -187,7 +187,7 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-bullets li {
-      font-size: 10.5px;
+      font-size: 11px;
       color: #1e293b;
       line-height: 1.35;
       margin-bottom: 1px;
@@ -198,7 +198,7 @@ export function printResumeDocument(profile: UserProfile) {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      padding-top: 5px;
+      padding-top: 4px;
       border-top: 1.5px solid #cbd5e1;
       page-break-inside: avoid;
       break-inside: avoid;
@@ -209,18 +209,18 @@ export function printResumeDocument(profile: UserProfile) {
     }
 
     .cv-edu-title {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #0f172a;
     }
 
     .cv-edu-sub {
-      font-size: 9.5px;
+      font-size: 10px;
       color: #475569;
     }
 
     .cv-info-row {
-      font-size: 10.5px;
+      font-size: 11px;
       color: #1e293b;
       margin-bottom: 2px;
     }

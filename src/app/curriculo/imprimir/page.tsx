@@ -48,7 +48,7 @@ export default function CurriculoImprimirPage() {
         {/* Header */}
         <div className="border-b-2 border-slate-900 pb-2 mb-2">
           <div className="flex justify-between items-baseline gap-2">
-            <h1 className="text-xl sm:text-2xl font-black text-slate-950 uppercase tracking-tight">
+            <h1 className="text-2xl font-black text-slate-950 uppercase tracking-tight">
               {profile.fullName}
             </h1>
             <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">
@@ -56,7 +56,7 @@ export default function CurriculoImprimirPage() {
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-slate-700 mt-1 font-medium">
+          <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-slate-700 mt-1 font-medium">
             <span>{profile.email}</span>
             <span className="text-slate-400">•</span>
             <span>{profile.phone}</span>
@@ -76,21 +76,21 @@ export default function CurriculoImprimirPage() {
         </div>
 
         {/* 1. Resumo */}
-        <div className="mb-2.5">
+        <div className="mb-2">
           <h2 className="text-xs font-black uppercase text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Resumo Profissional
           </h2>
-          <p className="text-[11px] text-slate-800 text-justify leading-relaxed">
+          <p className="text-[11.5px] text-slate-800 text-justify leading-relaxed">
             {profile.summary}
           </p>
         </div>
 
         {/* 2. Competências */}
-        <div className="mb-2.5">
+        <div className="mb-2">
           <h2 className="text-xs font-black uppercase text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Competências Técnicas &amp; Tecnologias
           </h2>
-          <div className="text-[10.5px] text-slate-800 space-y-0.5 leading-snug">
+          <div className="text-[11px] text-slate-800 space-y-0.5 leading-snug">
             <p>
               <strong className="text-slate-950 font-bold">Inteligência Artificial &amp; Automação:</strong> Akiom.ai (Agentes Autônomos), Engenharia de Prompts (Gemini / Whisper / OpenAI), Transcrição de Voz, Webhooks da Meta WhatsApp Cloud API (HMAC SHA-256), Asaas Payment Gateway.
             </p>
@@ -104,21 +104,21 @@ export default function CurriculoImprimirPage() {
         </div>
 
         {/* 3. Experiência */}
-        <div className="mb-2.5">
-          <h2 className="text-xs font-black uppercase text-slate-950 border-b border-slate-300 pb-0.5 mb-1.5">
+        <div className="mb-2">
+          <h2 className="text-xs font-black uppercase text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Experiência Profissional &amp; Principais Projetos
           </h2>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {profile.experiences.slice(0, 3).map((exp) => (
               <div key={exp.id} className="space-y-0.5">
                 <div className="flex justify-between items-baseline gap-1">
                   <h3 className="text-xs font-bold text-slate-950">
                     {exp.position} <span className="text-emerald-800 font-semibold">— {exp.company}</span>
                   </h3>
-                  <span className="text-[10px] text-slate-600 font-semibold shrink-0">{exp.startDate} – {exp.endDate}</span>
+                  <span className="text-[10.5px] text-slate-600 font-semibold shrink-0">{exp.startDate} – {exp.endDate}</span>
                 </div>
-                <p className="text-[10.5px] text-slate-700 leading-tight">{exp.description}</p>
-                <ul className="list-disc list-outside pl-3.5 space-y-0.5 text-[10px] text-slate-800">
+                <p className="text-[11px] text-slate-700 leading-tight">{exp.description}</p>
+                <ul className="list-disc list-outside pl-3.5 space-y-0.5 text-[11px] text-slate-800">
                   {exp.highlights.slice(0, 2).map((h, i) => (
                     <li key={i}>{h}</li>
                   ))}
@@ -130,23 +130,23 @@ export default function CurriculoImprimirPage() {
       </div>
 
       {/* 4. Formação & Idiomas (Bottom Fixed in 1 Page) */}
-      <div className="grid grid-cols-2 gap-3 pt-1.5 border-t border-slate-300">
+      <div className="grid grid-cols-2 gap-3 pt-1 border-t border-slate-300">
         <div>
           <h2 className="text-xs font-black uppercase text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Formação Acadêmica
           </h2>
-          <div className="space-y-1 text-[10.5px] text-slate-800">
+          <div className="space-y-1 text-[11px] text-slate-800">
             <div>
               <p className="font-bold text-slate-950">Pós-Graduação em Engenharia de Segurança do Trabalho</p>
-              <p className="text-slate-600 text-[9.5px]">Especialização Concluída</p>
+              <p className="text-slate-600 text-[10px]">Especialização Concluída</p>
             </div>
             <div>
               <p className="font-bold text-slate-950">Bacharelado em Engenharia Bioenergética</p>
-              <p className="text-slate-600 text-[9.5px]">Graduação Concluída</p>
+              <p className="text-slate-600 text-[10px]">Graduação Concluída</p>
             </div>
             <div>
               <p className="font-bold text-slate-950">Desenvolvimento Full-Stack &amp; IA Aplicada</p>
-              <p className="text-slate-600 text-[9.5px]">Competência prática e autodidata com produtos em produção</p>
+              <p className="text-slate-600 text-[10px]">Competência prática e autodidata com produtos em produção</p>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function CurriculoImprimirPage() {
           <h2 className="text-xs font-black uppercase text-slate-950 border-b border-slate-300 pb-0.5 mb-1">
             Idiomas &amp; Informações
           </h2>
-          <div className="space-y-0.5 text-[10.5px] text-slate-800">
+          <div className="space-y-0.5 text-[11px] text-slate-800">
             <p><strong className="font-bold text-slate-950">Português:</strong> Nativo</p>
             <p><strong className="font-bold text-slate-950">Inglês:</strong> Básico (Leitura técnica)</p>
             <p><strong className="font-bold text-slate-950">Akiom.ai:</strong> Plataforma autônoma de IA via WhatsApp</p>
